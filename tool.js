@@ -34,6 +34,20 @@ var BANDS = [
     line: "통과하지 못한 항목이 5개 이상입니다. 광고나 배포보다 이 목록을 먼저 지우는 게 순서입니다." }
 ];
 
+var SHARE_URL = "https://rapperism.github.io/ai-code-prelaunch-check/";
+
+function buildShareText(result) {
+  var lines = [
+    "AI 코드 출시 전 자가진단 — " + result.score + "/" + result.total + " 통과",
+    result.band.label,
+    result.failed.length
+      ? "미통과: " + result.failed.map(function (it) { return it.code + " " + it.title; }).join(" / ")
+      : "미통과 항목 없음",
+    "무료 진단: " + SHARE_URL
+  ];
+  return lines.join("\n");
+}
+
 function computeResult(checkedCodes) {
   var total = ITEMS.length;
   var passed = ITEMS.filter(function (it) { return checkedCodes.indexOf(it.code) !== -1; });
@@ -81,13 +95,39 @@ if (typeof document !== "undefined") {
           '<a href="https://smlabai.gumroad.com/l/pre-launch-check?utm_source=diagnostic&utm_medium=web&utm_campaign=11ho" target="_blank" rel="noopener">이 10항목을 PDF로 받기 (무료)</a>' +
           '<a href="https://kmong.com/gig/895198?utm_source=diagnostic&utm_medium=web&utm_campaign=11ho" target="_blank" rel="noopener">직접 검수를 맡기기 (49,000원부터, 납기 1일)</a>' +
         '</div>' +
+        '<button type="button" id="copy-result" class="copy">결과 복사해서 공유하기</button>' +
+        '<p class="copy-note" id="copy-note" hidden>결과를 클립보드에 복사했습니다.</p>' +
         '<p class="fine">이 진단은 브라우저 안에서만 계산되고 아무것도 전송하지 않습니다. 결과는 자가 점검이며, 결함이 없다는 보증이 아닙니다.</p>';
       out.hidden = false;
+      var copyBtn = document.getElementById("copy-result");
+      copyBtn.addEventListener("click", function () {
+        var text = buildShareText(r);
+        var note = document.getElementById("copy-note");
+        function done() { if (note) { note.hidden = false; } }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done); });
+        } else {
+          fallbackCopy(text, done);
+        }
+      });
       out.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   })();
 }
 
+function fallbackCopy(text, done) {
+  var area = document.createElement("textarea");
+  area.value = text;
+  area.setAttribute("readonly", "");
+  area.style.position = "fixed";
+  area.style.opacity = "0";
+  document.body.appendChild(area);
+  area.select();
+  try { document.execCommand("copy"); } catch (e) {}
+  document.body.removeChild(area);
+  done();
+}
+
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { ITEMS: ITEMS, BANDS: BANDS, computeResult: computeResult };
+  module.exports = { ITEMS: ITEMS, BANDS: BANDS, computeResult: computeResult, buildShareText: buildShareText };
 }
