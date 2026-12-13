@@ -147,6 +147,7 @@
   var Engine = window.Engine;
   var keep = Engine.keep;
   var MAX_FILES = Engine.MAX_FILES;
+  var MAX_BYTES = Engine.MAX_BYTES;
 
   function readEntry(entry, prefix, out, budget) {
     return new Promise(function (resolve) {
