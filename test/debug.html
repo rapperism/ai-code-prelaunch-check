@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>debug</title></head>
+<body>
+<pre id="o">loading…</pre>
+<script>
+window.__errs = [];
+window.onerror = function (m, s, l, c) { window.__errss = 1; document.getElementById("o").textContent = "ERROR: " + m + " @ " + s + ":" + l + ":" + c; };
+</script>
+<script src="../rules.js"></script>
+<script>
+document.getElementById("o").textContent = "rules type: " + typeof RULES + " / count: " + (typeof RULES !== "undefined" ? RULES.length : "n/a");
+</script>
+</body></html>
