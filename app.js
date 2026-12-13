@@ -352,12 +352,16 @@
 
   document.getElementById("btnDir").addEventListener("click", function () { pickerDir.click(); });
   document.getElementById("btnFiles").addEventListener("click", function () { pickerFiles.click(); });
-  pickerDir.addEventListener("change", function () {
-    collectFromInput(pickerDir.files).then(runOn);
-  });
-  pickerFiles.addEventListener("change", function () {
-    collectFromInput(pickerFiles.files).then(runOn);
-  });
+  function bindPicker(el) {
+    var handler = function () {
+      if (!el.files || !el.files.length) return;
+      collectFromInput(el.files).then(runOn);
+    };
+    el.addEventListener("change", handler);
+    el.addEventListener("input", handler);
+  }
+  bindPicker(pickerDir);
+  bindPicker(pickerFiles);
 
   document.getElementById("btnDemo").addEventListener("click", function () {
     var r = scan(window.PRELAUNCH_DEMO.map(function (f) { return { path: f.path, text: f.text }; }));
