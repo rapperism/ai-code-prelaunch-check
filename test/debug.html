@@ -6,7 +6,7 @@
 window.__errs = [];
 window.onerror = function (m, s, l, c) { window.__errss = 1; document.getElementById("o").textContent = "ERROR: " + m + " @ " + s + ":" + l + ":" + c; };
 </script>
-<script src="../rules.js?v=3"></script>
+<script src="../rules.js?v=4"></script>
 <script>
 document.getElementById("o").textContent = "rules type: " + typeof RULES + " / count: " + (typeof RULES !== "undefined" ? RULES.length : "n/a");
 </script>
