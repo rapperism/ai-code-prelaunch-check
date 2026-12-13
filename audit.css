@@ -1,0 +1,149 @@
+:root {
+  --ink: #101828;
+  --muted: #667085;
+  --line: #e4e7ec;
+  --bg: #fbfbfd;
+  --card: #ffffff;
+  --red: #b42318;
+  --amber: #b54708;
+  --green: #067647;
+  --brand: #17423b;
+  --accent: #f5c451;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+}
+a { color: var(--brand); }
+code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+.top {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 14px 22px; border-bottom: 1px solid var(--line); background: #fff;
+  position: sticky; top: 0; z-index: 5;
+}
+.brand { font-weight: 800; text-decoration: none; color: var(--ink); letter-spacing: -0.01em; }
+.top-nav { display: flex; align-items: center; gap: 18px; font-size: 14px; }
+.top-nav a { color: var(--muted); text-decoration: none; }
+.top-nav a:hover { color: var(--ink); }
+.lang { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.lang button {
+  border: 0; background: #fff; color: var(--muted); font: inherit; font-size: 12px;
+  padding: 4px 10px; cursor: pointer;
+}
+.lang button.on { background: var(--brand); color: #fff; }
+
+main { max-width: 860px; margin: 0 auto; padding: 40px 22px 60px; }
+
+.hero .eyebrow {
+  font-size: 12px; letter-spacing: 0.08em; color: var(--muted); font-weight: 700;
+  text-transform: uppercase; margin: 0 0 14px;
+}
+.hero h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.2; letter-spacing: -0.02em; margin: 0 0 16px; }
+.lead { color: #344054; font-size: 17px; margin: 0 0 28px; }
+
+.drop {
+  border: 2px dashed #d0d5dd; border-radius: 16px; background: var(--card);
+  padding: 30px 20px; text-align: center; transition: border-color .15s, background .15s;
+}
+.drop.over { border-color: var(--brand); background: #f3faf8; }
+.drop-title { font-weight: 700; font-size: 18px; margin: 0 0 4px; }
+.drop-sub { color: var(--muted); margin: 0 0 12px; font-size: 13px; }
+.drop-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.drop-note { color: var(--muted); font-size: 12.5px; margin: 14px 0 0; }
+
+.btn {
+  appearance: none; border: 1px solid #d0d5dd; background: #fff; color: var(--ink);
+  font: inherit; font-size: 14px; font-weight: 600; padding: 9px 16px; border-radius: 10px;
+  cursor: pointer; transition: transform .05s, background .15s;
+}
+.btn:hover { background: #f9fafb; }
+.btn:active { transform: translateY(1px); }
+.btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+.btn.primary:hover { background: #0f322c; }
+.btn.ghost { border-style: dashed; color: var(--muted); }
+
+.demo-line { text-align: center; margin: 16px 0 0; }
+
+.how { margin-top: 56px; }
+.how h2 { font-size: 20px; letter-spacing: -0.01em; }
+.cats { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.cats li {
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  padding: 12px 14px; display: grid; gap: 2px;
+}
+.cats b { font-size: 14px; }
+.cats span { color: var(--muted); font-size: 14px; }
+.honest {
+  margin-top: 18px; font-size: 13.5px; color: var(--muted);
+  border-left: 3px solid var(--accent); padding-left: 12px;
+}
+
+.results { margin-top: 44px; display: grid; gap: 14px; }
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px;
+}
+.card h2 { font-size: 16px; margin: 0 0 10px; }
+
+.score-card { display: flex; align-items: center; gap: 22px; }
+.score-num { font-size: 46px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+.score-num span { font-size: 16px; color: var(--muted); font-weight: 600; }
+.score-card.good .score-num { color: var(--green); }
+.score-card.mid .score-num { color: var(--amber); }
+.score-card.bad .score-num { color: var(--red); }
+.score-meta p { margin: 4px 0 0; color: var(--muted); font-size: 13.5px; }
+.tally { display: flex; gap: 10px; }
+.tally span { font-weight: 700; font-size: 13px; }
+.sev1 { color: var(--red); }
+.sev2 { color: var(--amber); }
+.sev3 { color: var(--muted); }
+
+.first { margin: 0; padding-left: 20px; }
+.first li { margin-bottom: 8px; }
+.first code { display: block; color: var(--muted); font-size: 12.5px; }
+
+h3.sev { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; margin: 18px 0 8px; }
+h3.sev small { background: #f2f4f7; color: var(--muted); border-radius: 999px; padding: 1px 7px; margin-left: 6px; }
+
+.finding { border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; overflow: hidden; }
+.finding summary {
+  display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 11px 14px;
+  font-weight: 600; font-size: 14.5px; list-style: none;
+}
+.finding summary::-webkit-details-marker { display: none; }
+.finding summary .count { margin-left: auto; color: var(--muted); font-size: 12.5px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: 0 0 auto; }
+.dot.sev1 { background: var(--red); }
+.dot.sev2 { background: var(--amber); }
+.dot.sev3 { background: #98a2b3; }
+.finding > p, .finding > ul { padding: 0 14px; }
+.why { color: #344054; font-size: 14px; margin: 0 0 8px; }
+.fix { font-size: 14px; margin: 0 0 10px; }
+.hits { list-style: none; margin: 0 0 12px; padding: 0 14px; }
+.hits li { margin-bottom: 8px; }
+.hits code { font-size: 12.5px; color: var(--brand); font-weight: 600; }
+.hits pre {
+  margin: 3px 0 0; background: #f9fafb; border: 1px solid var(--line); border-radius: 8px;
+  padding: 8px 10px; font-size: 12px; overflow-x: auto; white-space: pre-wrap; word-break: break-word;
+}
+
+.disclaimer { font-size: 12.5px; color: var(--muted); margin: 10px 0 0; }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+footer {
+  border-top: 1px solid var(--line); padding: 22px; text-align: center;
+  color: var(--muted); font-size: 13px; background: #fff;
+}
+footer p { margin: 4px 0; }
+
+@media (max-width: 560px) {
+  .top { padding: 12px 14px; }
+  .top-nav a:not(:first-child) { display: none; }
+  main { padding: 28px 14px 44px; }
+  .score-card { flex-direction: row; gap: 16px; }
+  .score-num { font-size: 38px; }
+}
