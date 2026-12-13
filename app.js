@@ -337,7 +337,7 @@
   var pickerDir = document.getElementById("pickerDir");
 
   function runOn(files) {
-    if (!files.length) {
+    if (!files || !files.length) {
       resultsEl.hidden = false;
       resultsEl.innerHTML = '<div class="card"><p>' + esc(t("err.noext")) + '</p></div>';
       return;
@@ -345,8 +345,12 @@
     resultsEl.hidden = false;
     resultsEl.innerHTML = '<div class="card"><p>' + esc(t("scan.scanning")) + '</p></div>';
     setTimeout(function () {
-      var r = scan(files);
-      render({ findings: r.findings, files: r.files, lines: r.lines, demo: false });
+      try {
+        var r = scan(files);
+        render({ findings: r.findings, files: r.files, lines: r.lines, demo: false });
+      } catch (err) {
+        resultsEl.innerHTML = '<div class="card"><p>' + esc("Scan failed: " + (err && err.message ? err.message : String(err))) + '</p></div>';
+      }
     }, 30);
   }
 
@@ -355,7 +359,10 @@
   function bindPicker(el) {
     var handler = function () {
       if (!el.files || !el.files.length) return;
-      collectFromInput(el.files).then(runOn);
+      collectFromInput(el.files).then(runOn).catch(function (err) {
+        resultsEl.hidden = false;
+        resultsEl.innerHTML = '<div class="card"><p>' + esc("Could not read those files: " + (err && err.message ? err.message : String(err))) + '</p></div>';
+      });
     };
     el.addEventListener("change", handler);
     el.addEventListener("input", handler);
