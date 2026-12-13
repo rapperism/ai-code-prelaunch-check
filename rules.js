@@ -38,8 +38,8 @@ var RULES = [
             why: "AI는 데모가 돌아가게 하려고 `password: 'admin123'` 같은 값을 설정에 넣습니다. 그게 그대로 운영에 남습니다.",
             fix: "환경변수에서 읽고, 없으면 기본값으로 대체하지 말고 바로 실패하게 만드세요." }
     },
-    line: /(?:api[_-]?key|secret|passwd|password|access[_-]?token|auth[_-]?token)\s*[:=]\s*['"][^'"\n]{6,}['"]/i,
-    unlessLine: /(?:process\.env|os\.environ|import\.meta\.env|Deno\.env|\$\{[^}]+\}|example|placeholder|xxx|dummy|your[_-]/i
+    line: /(?:api[-_]?key|secret|passwd|password|access[-_]?token|auth[-_]?token)\s*[:=]\s*['"][^'"\n]{6,}['"]/i,
+    unlessLine: /(?:process\.env|os\.environ|import\.meta\.env|Deno\.env|\$\{[^}]+\}|example|placeholder|xxx|dummy|your[-_])/i
   },
   {
     id: "env-committed", sev: 1, cat: "secrets",
@@ -144,11 +144,11 @@ var RULES = [
     },
     file: function (f) {
       var t = f.text;
-      if (!/(?:vat|tax|gst|consumption[_-]?tax)/i.test(t)) return false;
-      var mTotal = t.match(/(?:total|amount[_-]?due|grand[_-]?total)\s*[:=]\s*([^;\n]+)/i);
+      if (!/(?:vat|tax|gst|consumption[-_]?tax)/i.test(t)) return false;
+      var mTotal = t.match(/(?:total|amount[-_]?due|grand[-_]?total)\s*[:=]\s*([^;\n]+)/i);
       if (!mTotal) return false;
       if (/(?:vat|tax|gst)/i.test(mTotal[1])) return false;
-      var i = f.lines.findIndex(function (l) { return /(?:total|amount[_-]?due|grand[_-]?total)\s*[:=]/i.test(l); });
+      var i = f.lines.findIndex(function (l) { return /(?:total|amount[-_]?due|grand[-_]?total)\s*[:=]/i.test(l); });
       return i >= 0 ? i + 1 : 1;
     }
   },
@@ -306,7 +306,7 @@ var RULES = [
     file: function (f) {
       var t = f.text;
       if (!/(?:\.csv|to_csv|write_csv|csv\.writer|xlsx|exceljs|sheetjs|SpreadsheetApp)/i.test(t)) return false;
-      if (/(?:apostroph|sanitiz|escapeFormula|formula[_-]?guard|startsWith\(\s*['"]?[=+\-@])/i.test(t)) return false;
+      if (/(?:apostroph|sanitiz|escapeFormula|formula[-_]?guard|startsWith\(\s*['"]?[=+\-@])/i.test(t)) return false;
       var i = f.lines.findIndex(function (l) { return /(?:\.csv|to_csv|write_csv|csv\.writer|xlsx|exceljs|SpreadsheetApp)/i.test(l); });
       return i >= 0 ? i + 1 : 1;
     }
