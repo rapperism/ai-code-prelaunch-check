@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>debug3</title></head>
+<body><pre id="o">start…</pre>
+<script>
+var o = document.getElementById("o"), log = [];
+["probe-a.js", "probe-b.js", "probe-c.js", "../engine.js", "../app.js"].forEach(function (n) {
+  var s = document.createElement("script");
+  s.src = n + "?d=3";
+  s.onload = function () { log.push("OK   " + n); o.textContent = log.join("\n"); };
+  s.onerror = function () { log.push("FAIL " + n); o.textContent = log.join("\n"); };
+  document.head.appendChild(s);
+});
+</script>
+</body></html>
