@@ -92,7 +92,7 @@ var RULES = [
             why: "이 알고리즘은 빠르게 만드는 게 목적이라, 비밀번호 크래커가 좋아합니다. 유출되면 몇 시간 안에 평문이 나옵니다.",
             fix: "bcrypt·scrypt·argon2에 사용자별 솔트를 써서 저장하세요." }
     },
-    line: /(?:md5|sha1)\s*\(/i, requiresLine: /pass|pwd/i
+    line: /\b(?:md5|sha1)\b/i, requiresLine: /pass|pwd/i
   },
   {
     id: "no-limit", sev: 2, cat: "data",
@@ -106,7 +106,7 @@ var RULES = [
     },
     file: function (f) {
       if (!/\b(?:SELECT|findMany|findAll|\.find\()\b/i.test(f.text)) return false;
-      if (/\b(?:LIMIT\s+\d+|limit\s*:\s*\d+|take\s*:\s*\d+|first\s*:\s*\d+|slice\(0,\s*\d+)/i.test(f.text)) return false;
+      if (/\b(?:LIMIT\s+(?:\?|\d+)|limit\s*:\s*\d+|take\s*:\s*\d+|first\s*:\s*\d+|slice\(0,\s*\d+)/i.test(f.text)) return false;
       var m = f.lines.findIndex(function (l) { return /\b(?:SELECT|findMany|findAll|\.find\()\b/i.test(l); });
       return m >= 0 ? m + 1 : 1;
     }
@@ -260,9 +260,9 @@ var RULES = [
             fix: "시도 횟수를 제한하고, 간격을 늘려가며, 포기할 때는 메시지를 남기세요." }
     },
     window: function (lines, i) {
-      if (!/while\s*\(\s*true\s*\)|while\s*\(\s*1\s*\)/.test(lines[i])) return false;
+      if (!/while\s*(?:\(\s*(?:true|1)\s*\)|True\s*:)/.test(lines[i])) return false;
       for (var j = i; j < Math.min(lines.length, i + 12); j++) {
-        if (/retry|backoff|attempt/i.test(lines[j])) return true;
+        if (/retry|backoff|attempt|try_send|resend/i.test(lines[j])) return true;
       }
       return false;
     }

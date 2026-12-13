@@ -11,6 +11,7 @@
         "const stripe = require('stripe')(apiKey);",
         "const db = require('./db');",
         "const app = express();",
+        "app.use(function (req, res, next) { console.log(req); next(); });",
         "",
         "app.post('/orders', async (req, res) => {",
         "  console.log(req.body);",

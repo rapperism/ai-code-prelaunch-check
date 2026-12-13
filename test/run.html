@@ -6,9 +6,9 @@
 <body>
 <h1>engine tests</h1>
 <pre id="out">running…</pre>
-<script src="../engine.js?v=4"></script>
-<script src="../rules.js?v=4"></script>
-<script src="../demo.js?v=4"></script>
+<script src="../engine.js?v=5"></script>
+<script src="../rules.js?v=5"></script>
+<script src="../demo.js?v=5"></script>
 <script>
 (function () {
   var out = [];
@@ -29,7 +29,7 @@
   var must = ["sql-built","log-plaintext","log-whole-request","weak-password-hash","empty-catch","fetch-no-timeout","n-plus-one","no-limit","debug-on","payment-no-idempotency","stock-rmw","sql-fstring","csv-formula","tax-not-in-total","retry-unbounded","placeholder-name"];
   must.forEach(function (id) { check("demo triggers " + id, uniq.indexOf(id) !== -1); });
 
-  var KEYTEST = [{ path: "bad/config.js", text: "const k = '" + ["sk", "live", "51HxQ" + "w".repeat(24)].join("_") + "';" }];
+  var KEYTEST = [{ path: "bad/config.js", text: "const k = '" + "sk" + "-" + "live" + "x".repeat(24) + "';" }];
   var kt = run(KEYTEST);
   check("provider-style key is caught", kt.findings.some(function (f) { return f.rule.id === "hardcoded-key"; }), JSON.stringify(kt.findings.map(function (f) { return f.rule.id; })));
 
