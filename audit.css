@@ -154,3 +154,19 @@ footer p { margin: 4px 0; }
   .score-card { flex-direction: row; gap: 16px; }
   .score-num { font-size: 38px; }
 }
+
+/* Before/After fix preview (fix-preview.js) */
+.fp { margin: 6px 0 2px; }
+.fp-toggle {
+  font: inherit; font-size: 12.5px; cursor: pointer; padding: 3px 10px;
+  border: 1px solid var(--line, #d0d5dd); border-radius: 999px;
+  background: transparent; color: var(--ink, #111);
+}
+.fp-toggle:focus-visible { outline: 2px solid #7f56d9; outline-offset: 2px; }
+.fp-toggle[aria-expanded="true"] { background: #f4f3ff; border-color: #7f56d9; }
+.fp-panel { margin: 8px 0 10px; }
+.fp-label { margin: 8px 0 2px; font-size: 11.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted, #667085); }
+.fp-code { margin: 0; padding: 8px 10px; border-radius: 6px; font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; word-break: break-word; }
+.fp-code.before { background: #fef3f2; border: 1px solid #fecdca; }
+.fp-code.after { background: #ecfdf3; border: 1px solid #abefc6; }
+.fp-note { margin: 4px 0 0; font-size: 12.5px; color: var(--muted, #667085); }

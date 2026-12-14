@@ -53,6 +53,11 @@
       "res.demo_note": "Demo project — two files with real mistakes planted in them.",
       "res.disclaimer": "Heuristic scan, not an audit. Patterns can be wrong in both directions: check each hit in its file, and do not treat a green score as safety.",
       "res.partial": "Showing the first 3 hits per rule per file; more may exist.",
+      "fp.show": "Show fix preview",
+      "fp.hide": "Hide fix preview",
+      "fp.before": "Before",
+      "fp.after": "After",
+      "fp.nocode": "This one needs judgement, not a rewrite: read the finding, then apply the fix above in your own code.",
       "cta.title": "Fixing the flagged items by hand?",
       "cta.body": "A written report reads the same rules against your code and returns a table: file:line, when it breaks, what it costs, priority P1-P3, and a fix example for each item. Delivered by SM Lab. The free scan tells you what it found; the report tells you why it breaks and in what order to fix it.",
       "cta.primary_label": "Get the written report - $6.99",
@@ -114,6 +119,11 @@
       "res.demo_note": "데모 프로젝트 — 실제로 나오는 실수를 심어둔 파일 두 개입니다.",
       "res.disclaimer": "휴리스틱 검사이지 감사가 아닙니다. 패턴은 양쪽으로 틀릴 수 있습니다: 지적마다 파일에서 직접 확인하고, 초록 점수를 안전으로 받아들이지 마세요.",
       "res.partial": "룰·파일당 3건까지만 표시합니다. 더 있을 수 있습니다.",
+      "fp.show": "수정 예시 보기",
+      "fp.hide": "수정 예시 숨기기",
+      "fp.before": "고치기 전",
+      "fp.after": "고친 뒤",
+      "fp.nocode": "이 항목은 기계적으로 바꿀 수 없습니다. 지적을 읽고 위에 적힌 방법대로 직접 고치세요.",
       "cta.title": "걸린 항목을 직접 고치기 어렵다면",
       "cta.body": "같은 기준으로 코드를 다시 읽어 파일:줄 · 발생 조건 · 영향 · 우선순위(P1~P3) 표로 정리하고, 항목마다 수정 예제를 붙인 리포트를 드립니다. 크몽에서 SM Lab이 납품하며 STANDARD 49,000원 · 납기 1일 · 재검토 1회입니다. 무료 검사는 걸린 것만 짚고, 리포트는 왜 터지는지와 고치는 순서까지 다룹니다.",
       "cta.primary_label": "검수 리포트 보기 (49,000원)",
@@ -250,6 +260,7 @@
           '<span class="ft">' + esc(rule.t[lang].title) + '</span><span class="count">' + hits.length + '</span></summary>' +
           '<p class="why">' + rule.t[lang].why + '</p>' +
           '<p class="fix"><b>' + (lang === "ko" ? "고치는 법" : "Fix") + '</b> ' + rule.t[lang].fix + '</p>' +
+          (window.FixPreview ? window.FixPreview.html(hits[0], t, id) : '') +
           '<ul class="hits">' + hits.map(function (h) {
             return '<li><code>' + esc(h.path) + ':' + h.line + '</code>' +
               (h.snippet ? '<pre>' + esc(h.snippet) + '</pre>' : '') + '</li>';
@@ -271,7 +282,8 @@
     if (fs.length) {
       html += '<div class="card"><h2>' + esc(t("res.first")) + '</h2><ol class="first">' +
         first.map(function (f) {
-          return '<li><b>' + esc(f.rule.t[lang].title) + '</b><code>' + esc(f.path) + ':' + f.line + '</code></li>';
+          return '<li><b>' + esc(f.rule.t[lang].title) + '</b><code>' + esc(f.path) + ':' + f.line + '</code>' +
+            (window.FixPreview ? window.FixPreview.html(f, t, 'first') : '') + '</li>';
         }).join("") + '</ol>' +
         '<p class="disclaimer">' + esc(t("res.disclaimer")) + '</p></div>';
       html += '<div class="card">' + group(t("res.p1"), p1) + group(t("res.p2"), p2) + group(t("res.p3"), p3) +
@@ -298,6 +310,7 @@
 
     resultsEl.innerHTML = html;
     resultsEl.hidden = false;
+    if (window.FixPreview) window.FixPreview.wire(resultsEl, t);
     resultsEl.scrollIntoView({ behavior: "smooth", block: "start" });
 
     document.getElementById("btnAgain").addEventListener("click", function () {
