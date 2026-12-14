@@ -41,3 +41,7 @@ This project started as a static Korean self-check page: ten items a builder tic
 ## License
 
 MIT for the code. The rule text and explanations are ours.
+
+## Before / After fix preview
+
+Every finding under **Fix these first** opens a Before / After pair: the flagged line, and the line a reviewer would write instead (parameterized SQL in the same statement shape, env lookup for a pasted key, an explicit timeout, a logged error, bcrypt instead of md5). Rules where the fix needs judgement show the written guidance only.
