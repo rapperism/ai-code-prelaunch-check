@@ -78,5 +78,174 @@
 <script src="demo.js?v=9"></script>
 <script src="fix-preview.js?v=2"></script>
 <script src="app.js?v=11"></script>
+<!-- Built with Shelled AI (shelled://1aefba22): "Copy as Markdown" export for the scan results. -->
+<script>
+(function () {
+  'use strict';
+
+  var results = document.getElementById('results');
+  var observer;
+
+  function query(root, selector) {
+    if (!root || !root.querySelector) {
+      return null;
+    }
+    try {
+      return root.querySelector(selector);
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function queryAll(root, selector) {
+    if (!root || !root.querySelectorAll) {
+      return [];
+    }
+    try {
+      return root.querySelectorAll(selector);
+    } catch (error) {
+      return [];
+    }
+  }
+
+  function text(node) {
+    return node && typeof node.textContent === 'string'
+      ? node.textContent.replace(/^\s+|\s+$/g, '')
+      : '';
+  }
+
+  function language() {
+    var lang = document.documentElement && document.documentElement.lang;
+    var active = query(document, '.lang button.on');
+    if (active && active.getAttribute('data-lang')) {
+      lang = active.getAttribute('data-lang');
+    }
+    return String(lang || 'en').toLowerCase().indexOf('ko') === 0 ? 'ko' : 'en';
+  }
+
+  function labelForButton(button) {
+    button.textContent = language() === 'ko' ? '마크다운으로 복사' : 'Copy as Markdown';
+  }
+
+  function addButton() {
+    var actions;
+    var button;
+    if (!results) {
+      return;
+    }
+    actions = query(results, '.card.actions');
+    if (!actions || query(actions, '#btnMd')) {
+      return;
+    }
+    button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'btn';
+    button.id = 'btnMd';
+    labelForButton(button);
+    button.addEventListener('click', copyMarkdown);
+    actions.appendChild(button);
+  }
+
+  function priorityFor(finding) {
+    var dot = query(finding, '.dot');
+    var value = dot && typeof dot.className === 'string' ? dot.className : '';
+    var match = String(value).match(/(?:^|\s)sev([123])(?:\s|$)/i);
+    if (match) {
+      return 'P' + match[1];
+    }
+    value = finding.getAttribute('data-priority') || finding.getAttribute('data-severity') || finding.className || '';
+    match = String(value).match(/(?:^|\b)(p[123])(?:\b|$)/i);
+    return match ? match[1].toUpperCase() : '';
+  }
+
+  function markdown() {
+    var score = text(query(results, '.score-num')).replace(/\/100$/, '');
+    var tallies = queryAll(results, '.tally');
+    var findings = queryAll(results, '.finding');
+    var groups = { P1: [], P2: [], P3: [] };
+    var lines = ['## Pre-launch Check — ' + score + '/100'];
+    var tallyLine = [];
+    var i;
+    var finding;
+    var title;
+    var hit;
+    var priority;
+
+    for (i = 0; i < tallies.length; i += 1) {
+      if (text(tallies[i])) {
+        tallyLine.push(text(tallies[i]));
+      }
+    }
+    if (tallyLine.length) {
+      lines.push(tallyLine.join(' · '));
+    }
+
+    for (i = 0; i < findings.length; i += 1) {
+      finding = findings[i];
+      priority = priorityFor(finding);
+      if (!groups[priority]) {
+        continue;
+      }
+      title = text(query(finding, '.ft'));
+      hit = query(finding, '.hits li code');
+      if (title || hit) {
+        groups[priority].push('- [ ] **' + title + '** — `' + text(hit) + '`');
+      }
+    }
+
+    ['P1', 'P2', 'P3'].forEach(function (group) {
+      lines.push('', '### ' + group);
+      if (groups[group].length) {
+        lines = lines.concat(groups[group]);
+      }
+    });
+
+    lines.push('', window.location.href);
+    return lines.join('\n');
+  }
+
+  function showFallback(value) {
+    var area = document.createElement('textarea');
+    area.setAttribute('aria-label', 'Markdown export');
+    area.value = value;
+    area.style.width = '100%';
+    area.style.minHeight = '12rem';
+    results.appendChild(area);
+    area.focus();
+    area.select();
+  }
+
+  function copyMarkdown(event) {
+    var button = event.currentTarget;
+    var value = markdown();
+    var copy = navigator && navigator.clipboard && navigator.clipboard.writeText;
+    if (typeof copy === 'function') {
+      try {
+        copy.call(navigator.clipboard, value).catch(function () {
+          showFallback(value);
+        });
+      } catch (error) {
+        showFallback(value);
+      }
+    } else {
+      showFallback(value);
+    }
+    button.textContent = 'Copied';
+    window.setTimeout(function () {
+      if (button) {
+        labelForButton(button);
+      }
+    }, 1600);
+  }
+
+  if (!results || typeof window.MutationObserver !== 'function') {
+    addButton();
+    return;
+  }
+  observer = new MutationObserver(addButton);
+  observer.observe(results, { childList: true, subtree: true });
+  addButton();
+}());
+</script>
 </body>
 </html>
