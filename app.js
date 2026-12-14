@@ -53,6 +53,13 @@
       "res.demo_note": "Demo project — two files with real mistakes planted in them.",
       "res.disclaimer": "Heuristic scan, not an audit. Patterns can be wrong in both directions: check each hit in its file, and do not treat a green score as safety.",
       "res.partial": "Showing the first 3 hits per rule per file; more may exist.",
+      "cta.title": "Fixing the flagged items by hand?",
+      "cta.body": "A written report reads the same rules against your code and returns a table: file:line, when it breaks, what it costs, priority P1-P3, and a fix example for each item. Delivered by SM Lab. The free scan tells you what it found; the report tells you why it breaks and in what order to fix it.",
+      "cta.primary_label": "Get the written report - $6.99",
+      "cta.primary_url": "https://smlabai.gumroad.com/l/ai-code-audit-40?utm_source=prelaunch_check&utm_medium=result&utm_campaign=9ho",
+      "cta.alt_label": "Korean readers: Kmong review report (KRW 49,000)",
+      "cta.alt_url": "https://kmong.com/gig/895198?utm_source=prelaunch_check&utm_medium=result&utm_campaign=7ho",
+      "cta.note": "Neither is a security audit or a guarantee. The scan is free and stays free - the report is for the cases where you want the write-up and the fix examples.",
       "band.good": "Ready for a soft launch",
       "band.mid": "Fix the red ones before anyone sees it",
       "band.bad": "Do not put a stranger in front of this yet",
@@ -107,6 +114,13 @@
       "res.demo_note": "데모 프로젝트 — 실제로 나오는 실수를 심어둔 파일 두 개입니다.",
       "res.disclaimer": "휴리스틱 검사이지 감사가 아닙니다. 패턴은 양쪽으로 틀릴 수 있습니다: 지적마다 파일에서 직접 확인하고, 초록 점수를 안전으로 받아들이지 마세요.",
       "res.partial": "룰·파일당 3건까지만 표시합니다. 더 있을 수 있습니다.",
+      "cta.title": "걸린 항목을 직접 고치기 어렵다면",
+      "cta.body": "같은 기준으로 코드를 다시 읽어 파일:줄 · 발생 조건 · 영향 · 우선순위(P1~P3) 표로 정리하고, 항목마다 수정 예제를 붙인 리포트를 드립니다. 크몽에서 SM Lab이 납품하며 STANDARD 49,000원 · 납기 1일 · 재검토 1회입니다. 무료 검사는 걸린 것만 짚고, 리포트는 왜 터지는지와 고치는 순서까지 다룹니다.",
+      "cta.primary_label": "검수 리포트 보기 (49,000원)",
+      "cta.primary_url": "https://kmong.com/gig/895198?utm_source=prelaunch_check&utm_medium=result&utm_campaign=7ho",
+      "cta.alt_label": "English checklist PDF ($6.99)",
+      "cta.alt_url": "https://smlabai.gumroad.com/l/ai-code-audit-40?utm_source=prelaunch_check&utm_medium=result&utm_campaign=9ho",
+      "cta.note": "보안 감사나 보증이 아닙니다. 무료 검사는 계속 무료이고, 리포트는 정리된 문서와 수정 예제가 필요할 때만 쓰시면 됩니다.",
       "band.good": "조용히 공개해도 될 상태",
       "band.mid": "빨간 것부터 고치고 보여주세요",
       "band.bad": "아직 낯선 사람에게 보여주지 마세요",
@@ -262,6 +276,16 @@
         '<p class="disclaimer">' + esc(t("res.disclaimer")) + '</p></div>';
       html += '<div class="card">' + group(t("res.p1"), p1) + group(t("res.p2"), p2) + group(t("res.p3"), p3) +
         '<p class="disclaimer">' + esc(t("res.partial")) + '</p></div>';
+      /* next-step CTA: only when the scan actually flagged something */
+      html += '<div class="card cta">' +
+        '<h2>' + esc(t("cta.title")) + '</h2>' +
+        '<p>' + esc(t("cta.body")) + '</p>' +
+        '<p class="cta-actions">' +
+          '<a class="btn primary" href="' + esc(t("cta.primary_url")) + '" target="_blank" rel="noopener">' + esc(t("cta.primary_label")) + '</a>' +
+          '<a class="btn" href="' + esc(t("cta.alt_url")) + '" target="_blank" rel="noopener">' + esc(t("cta.alt_label")) + '</a>' +
+        '</p>' +
+        '<p class="disclaimer">' + esc(t("cta.note")) + '</p>' +
+        '</div>';
     } else {
       html += '<div class="card"><p>' + esc(t("res.none")) + '</p><p class="disclaimer">' + esc(t("res.disclaimer")) + '</p></div>';
     }
