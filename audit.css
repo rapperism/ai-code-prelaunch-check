@@ -139,6 +139,8 @@ h3.sev small { background: #f2f4f7; color: var(--muted); border-radius: 999px; p
 .card.cta p { margin: 0 0 12px; }
 .cta-actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 4px !important; }
 .cta-actions .btn { display: inline-block; text-decoration: none; line-height: 1.2; }
+.cta-entry { margin: 10px 0 12px !important; font-size: 14px; }
+.cta-entry a { color: var(--brand); text-decoration: underline; }
 
 
 footer {
