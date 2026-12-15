@@ -35,6 +35,7 @@
       "scan.reading": "Reading files…",
       "scan.scanning": "Scanning…",
       "res.score": "Pre-launch score",
+      "res.score_how": "How the score works: 100 minus 9 points per P1 finding, 3 per P2 and 1 per P3, never below 0. One P1 costs 9 points.",
       "res.files": "files",
       "res.lines": "lines",
       "res.skipped": "skipped",
@@ -84,6 +85,7 @@
       "drop.dir": "폴더 선택",
       "drop.files": "파일 선택",
       "drop.note": "node_modules·.git·dist·압축된 파일은 건너뜁니다. 아무것도 이 페이지를 떠나지 않습니다.",
+      "drop.real": "연결할 저장소도, 설치할 것도 없습니다. 컴퓨터의 폴더를 고르거나 파일 몇 개를 고르면 이 탭 안에서 읽습니다.",
       "demo.btn": "준비된 프로젝트가 없나요? 데모 앱으로 돌려보기",
       "how.h1": "무엇을 보나",
       "cat.secrets": "비밀키",
@@ -103,6 +105,7 @@
       "scan.reading": "파일을 읽는 중…",
       "scan.scanning": "검사하는 중…",
       "res.score": "출시 전 점수",
+      "res.score_how": "점수 계산: 100에서 P1 하나당 9점, P2당 3점, P3당 1점을 빼고 0 아래로는 내려가지 않습니다. P1 하나가 9점입니다.",
       "res.files": "개 파일",
       "res.lines": "줄",
       "res.skipped": "건너뜀",
@@ -280,6 +283,7 @@
           '<p>' + result.files + ' ' + esc(t("res.files")) + ' · ' + result.lines.toLocaleString() + ' ' + esc(t("res.lines")) +
           (result.demo ? ' · ' + esc(t("res.demo_note")) : '') + '</p>' +
           '<p class="tally"><span class="sev1">P1 ' + p1.length + '</span> <span class="sev2">P2 ' + p2.length + '</span> <span class="sev3">P3 ' + p3.length + '</span></p>' +
+          '<p class="score-how">' + esc(t("res.score_how")) + '</p>' +
         '</div>' +
       '</div>';
 

@@ -20,41 +20,64 @@
     return "select";
   }
 
-  var SQL_JS = {
-    select: "db.query('SELECT id, name FROM users WHERE id = ?', [userId]);",
-    update: "db.query('UPDATE stock SET qty = qty - ? WHERE id = ? AND qty >= ?', [1, id, 1]);",
-    insert: "db.query('INSERT INTO users (email, password) VALUES (?, ?)', [email, hash]);",
-    delete: "db.query('DELETE FROM sessions WHERE user_id = ?', [userId]);"
-  };
-  var SQL_PY = {
-    select: "cur.execute(\"SELECT id, name FROM users WHERE id = ?\", (user_id,))",
-    update: "cur.execute(\"UPDATE stock SET qty = qty - ? WHERE id = ? AND qty >= ?\", (1, item_id, 1))",
-    insert: "cur.execute(\"INSERT INTO users (email, password) VALUES (?, ?)\", (email, hashed))",
-    delete: "cur.execute(\"DELETE FROM sessions WHERE user_id = ?\", (user_id,))"
-  };
+  /* The value the flagged line actually bound: reuse it in the example so the
+   * AFTER line can be pasted back into the same file. Guessing `id` broke every
+   * line that read req.body.id or request.args['id']. */
+  function paramExpr(snippet, py) {
+    var raw = String(snippet || "");
+    var m = raw.match(/req\s*\.\s*(body|params|query)\s*\.\s*([A-Za-z_$][\w$]*)/);
+    if (m) return "req." + m[1] + "." + m[2];
+    m = raw.match(/event\s*\.\s*(body|pathParameters)\s*\.\s*([A-Za-z_$][\w$]*)/);
+    if (m) return "event." + m[1] + "." + m[2];
+    m = raw.match(/request\s*\.\s*(form|args|json|view_args)\s*(?:\[\s*["']([\w]+)["']\s*\]|\.\s*get\(\s*["']([\w]+)["'])/);
+    if (m) return "request." + m[1] + "[\"" + (m[2] || m[3]) + "\"]";
+    /* Past here, ignore text inside quotes: a SQL column called user_id looks
+     * exactly like a variable. */
+    var s = raw.replace(/(['"`])(?:\\.|(?!\1)[^\\])*\1/g, "''");
+    m = s.match(/\bbody\s*(?:\[\s*["']([\w]+)["']\s*\]|\.\s*([A-Za-z_$][\w$]*))/);
+    if (m) return py ? "payload[\"" + (m[1] || m[2]) + "\"]" : "body." + (m[2] || m[1]);
+    m = s.match(/\+\s*([A-Za-z_$][\w$]*(?:\.[\w$]+)*)\s*\)*\s*;?\s*$/);
+    if (m) return m[1];
+    m = s.match(/\b([A-Za-z_$][\w$]*[Ii]d)\b/);
+    if (m) return m[1];
+    return py ? "user_id" : "userId";
+  }
+
+  function sqlAfter(shape, p, py) {
+    if (py) {
+      if (shape === "update") return "cur.execute(\"UPDATE stock SET qty = qty - ? WHERE id = ? AND qty >= ?\", (1, " + p + ", 1))";
+      if (shape === "insert") return "cur.execute(\"INSERT INTO users (email, password) VALUES (?, ?)\", (email, hashed))";
+      if (shape === "delete") return "cur.execute(\"DELETE FROM sessions WHERE user_id = ?\", (" + p + ",))";
+      return "cur.execute(\"SELECT id, name FROM users WHERE id = ?\", (" + p + ",))";
+    }
+    if (shape === "update") return "db.query('UPDATE stock SET qty = qty - ? WHERE id = ? AND qty >= ?', [1, " + p + ", 1]);";
+    if (shape === "insert") return "db.query('INSERT INTO users (email, password) VALUES (?, ?)', [email, hash]);";
+    if (shape === "delete") return "db.query('DELETE FROM sessions WHERE user_id = ?', [" + p + "]);";
+    return "db.query('SELECT id, name FROM users WHERE id = ?', [" + p + "]);";
+  }
 
   /* Every entry returns a string of code, or null when the rewrite is not
    * mechanical enough to show as code. */
   var REWRITE = {
     "sql-built": function (f) {
-      var shape = sqlShape(f.snippet);
-      return (isPy(f.path) ? SQL_PY : SQL_JS)[shape];
+      var py = isPy(f.path);
+      return sqlAfter(sqlShape(f.snippet), paramExpr(f.snippet, py), py);
     },
     "sql-fstring": function (f) {
-      var shape = sqlShape(f.snippet);
-      return (isPy(f.path) ? SQL_PY : SQL_JS)[shape];
+      var py = isPy(f.path);
+      return sqlAfter(sqlShape(f.snippet), paramExpr(f.snippet, py), py);
     },
     "secret-literal": function (f) {
       if (isPy(f.path)) {
-        return "API_KEY = os.environ[\"API_KEY\"]  # raise on startup if missing";
+        return "API_KEY = os.environ[\"API_KEY\"]  # raise on startup if missing\n# then rotate the key that was already committed: it stays in git history and in logs";
       }
-      return "const apiKey = process.env.API_KEY;";
+      return "const apiKey = process.env.API_KEY;\n// then rotate the key that was already committed: it stays in git history and in logs";
     },
     "hardcoded-key": function (f) {
       if (isPy(f.path)) {
-        return "client = Client(os.environ[\"STRIPE_SECRET_KEY\"])";
+        return "client = Client(os.environ[\"STRIPE_SECRET_KEY\"])\n# then rotate the exposed key in the provider dashboard";
       }
-      return "const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);";
+      return "const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);\n// then rotate the exposed key in the provider dashboard";
     },
     "fetch-no-timeout": function (f) {
       if (isPy(f.path)) {

@@ -9,6 +9,7 @@
 <script src="../engine.js?v=9"></script>
 <script src="../rules.js?v=9"></script>
 <script src="../demo.js?v=9"></script>
+<script src="../fix-preview.js?v=3"></script>
 <script>
 (function () {
   var out = [];
@@ -63,6 +64,23 @@
   check("keep() includes .env", Engine.keep("src/.env") === true);
   check("keep() skips minified", Engine.keep("src/app.min.js") === false);
   check("keep() includes py", Engine.keep("app/main.py") === true);
+
+  /* fix preview: the AFTER line has to bind the value the flagged line read */
+  function after(id, path, snippet) {
+    return FixPreview.afterFor({ rule: { id: id }, path: path, snippet: snippet });
+  }
+  var reqBody = after("sql-built", "api/stock.js", "db.query('UPDATE stock SET qty = qty - 1 WHERE id = ' + req.body.id)");
+  check("sql after keeps req.body.id", /req\.body\.id/.test(reqBody || ""), reqBody);
+  check("sql after does not invent a bare id", !/\[1, id, 1\]/.test(reqBody || ""), reqBody);
+  var reqParams = after("sql-built", "api/users.js", "db.query('SELECT * FROM users WHERE id = ' + req.params.id)");
+  check("sql select keeps req.params.id", /req\.params\.id/.test(reqParams || ""), reqParams);
+  var pyArgs = after("sql-fstring", "api/app.py", "cur.execute(f\"SELECT * FROM users WHERE id = {request.args['id']}\")");
+  check("python sql keeps request.args key", /request\.args\["id"\]/.test(pyArgs || ""), pyArgs);
+  var varName = after("sql-built", "api/session.js", "db.query('DELETE FROM sessions WHERE user_id = ' + userId)");
+  check("sql delete keeps a plain variable", /\[userId\]/.test(varName || ""), varName);
+  var secret = after("secret-literal", "config.js", "const apiKey = 'sk-live-abc';");
+  check("secret fix adds the rotate step", /rotate/.test(secret || ""), secret);
+  check("unmapped rule returns null", after("no-limit", "api/list.js", "const r = db.query('SELECT * FROM x')") === null);
 
   log("\n" + (fails ? "FAILURES: " + fails : "ALL PASS"));
   document.getElementById("out").textContent = out.join("\n");

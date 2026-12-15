@@ -98,6 +98,7 @@ main { max-width: 860px; margin: 0 auto; padding: 40px 22px 60px; }
 .score-meta p { margin: 4px 0 0; color: var(--muted); font-size: 13.5px; }
 .tally { display: flex; gap: 10px; }
 .tally span { font-weight: 700; font-size: 13px; }
+.score-how { font-size: 12.5px; line-height: 1.45; }
 .sev1 { color: var(--red); }
 .sev2 { color: var(--amber); }
 .sev3 { color: var(--muted); }
