@@ -6,7 +6,11 @@
   var SKIP_DIR = /(^|\/)(node_modules|\.git|dist|build|out|vendor|\.next|\.nuxt|coverage|__pycache__|\.venv|venv|target|\.cache)(\/|$)/i;
   var SKIP_FILE = /(\.min\.(js|css)$|\.map$|package-lock\.json$|yarn\.lock$|pnpm-lock\.yaml$|\.(png|jpe?g|gif|webp|svg|ico|woff2?|ttf|otf|mp4|mp3|zip|gz|pdf|wasm|lock|bin)$)/i;
   var MAX_FILES = 600;
-  var MAX_BYTES = 300 * 1024;
+  /* A self-contained HTML or bundle from an AI builder is routinely over 1 MB, so a file is never
+     dropped for its size: it is read up to MAX_BYTES and marked truncated. MAX_TOTAL is the whole
+     scan's read budget, which keeps a huge folder from stalling the tab. */
+  var MAX_BYTES = 2 * 1024 * 1024;
+  var MAX_TOTAL = 24 * 1024 * 1024;
 
   function extOf(path) {
     var m = /\.([A-Za-z0-9]+)$/.exec(path);
@@ -75,7 +79,7 @@
     return { key: "band.bad", cls: "bad" };
   }
 
-  var Engine = { keep: keep, scan: scan, score: score, band: band, MAX_FILES: MAX_FILES, MAX_BYTES: MAX_BYTES };
+  var Engine = { keep: keep, scan: scan, score: score, band: band, MAX_FILES: MAX_FILES, MAX_BYTES: MAX_BYTES, MAX_TOTAL: MAX_TOTAL };
 
   if (typeof module !== "undefined" && module.exports) { module.exports = Engine; }
   else { root.Engine = Engine; }

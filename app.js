@@ -44,6 +44,7 @@
       "res.files": "files",
       "res.lines": "lines",
       "res.skipped": "skipped",
+      "res.truncated": "{n} file(s) were bigger than 2 MB and were scanned up to the first 2 MB.",
       "res.none": "No findings from this rule set. That is not a clean bill of health — it means the patterns it looks for are not here. Read the two files a stranger will touch first, and get one person to use it.",
       "res.p1": "Fix before launch",
       "res.p2": "Fix before strangers depend on it",
@@ -119,6 +120,7 @@
       "res.files": "개 파일",
       "res.lines": "줄",
       "res.skipped": "건너뜀",
+      "res.truncated": "{n}개 파일은 2MB를 넘어 앞쪽 2MB까지만 검사했습니다.",
       "res.none": "이 룰셋에서는 지적이 없습니다. 안전하다는 뜻은 아닙니다 — 찾는 패턴이 없다는 뜻입니다. 낯선 사람이 처음 만질 파일 두 개는 직접 읽어보고, 한 사람에게 실제로 써보게 하세요.",
       "res.p1": "출시 전에 고치세요",
       "res.p2": "남이 의존하기 전에 고치세요",
@@ -190,22 +192,25 @@
   var keep = Engine.keep;
   var MAX_FILES = Engine.MAX_FILES;
   var MAX_BYTES = Engine.MAX_BYTES;
+  var MAX_TOTAL = Engine.MAX_TOTAL;
 
   function readEntry(entry, prefix, out, budget) {
     return new Promise(function (resolve) {
-      if (out.length >= MAX_FILES) return resolve();
+      if (out.length >= MAX_FILES || budget.total >= MAX_TOTAL) return resolve();
       if (entry.isFile) {
         var path = prefix + entry.name;
         if (!keep(path)) return resolve();
         entry.file(function (file) {
-          if (file.size > MAX_BYTES) return resolve();
+          var truncated = file.size > MAX_BYTES;
+          budget.total += Math.min(file.size, MAX_BYTES);
+          var blob = truncated ? file.slice(0, MAX_BYTES) : file;
           var fr = new FileReader();
           fr.onload = function () {
-            out.push({ path: path, text: String(fr.result || "") });
+            out.push({ path: path, text: String(fr.result || ""), truncated: truncated });
             resolve();
           };
           fr.onerror = function () { resolve(); };
-          fr.readAsText(file);
+          fr.readAsText(blob);
         }, function () { resolve(); });
       } else if (entry.isDirectory) {
         var reader = entry.createReader();
@@ -229,13 +234,17 @@
 
   function collectFromInput(fileList) {
     var out = [];
+    var budget = { total: 0 };
     var arr = Array.prototype.slice.call(fileList);
     return arr.reduce(function (p, file) {
       return p.then(function () {
-        if (out.length >= MAX_FILES) return;
+        if (out.length >= MAX_FILES || budget.total >= MAX_TOTAL) return;
         var path = file.webkitRelativePath || file.name;
-        if (!keep(path) || file.size > MAX_BYTES) return;
-        return file.text().then(function (text) { out.push({ path: path, text: text }); });
+        if (!keep(path)) return;
+        var truncated = file.size > MAX_BYTES;
+        budget.total += Math.min(file.size, MAX_BYTES);
+        var blob = truncated ? file.slice(0, MAX_BYTES) : file;
+        return blob.text().then(function (text) { out.push({ path: path, text: text, truncated: truncated }); });
       });
     }, Promise.resolve()).then(function () { return out; });
   }
@@ -295,6 +304,7 @@
           (result.demo ? ' · ' + esc(t("res.demo_note")) : '') + '</p>' +
           '<p class="tally"><span class="sev1">P1 ' + p1.length + '</span> <span class="sev2">P2 ' + p2.length + '</span> <span class="sev3">P3 ' + p3.length + '</span></p>' +
           '<p class="score-how">' + esc(t("res.score_how")) + '</p>' +
+          (result.truncated ? '<p class="score-how">' + esc(t("res.truncated").replace("{n}", String(result.truncated))) + '</p>' : '') +
         '</div>' +
       '</div>';
 
@@ -411,7 +421,8 @@
     setTimeout(function () {
       try {
         var r = scan(files);
-        render({ findings: r.findings, files: r.files, lines: r.lines, demo: false });
+        render({ findings: r.findings, files: r.files, lines: r.lines, demo: false,
+          truncated: files.filter(function (f) { return f.truncated; }).length });
       } catch (err) {
         resultsEl.innerHTML = '<div class="card"><p>' + esc("Scan failed: " + (err && err.message ? err.message : String(err))) + '</p></div>';
       }
@@ -449,11 +460,12 @@
     var items = e.dataTransfer && e.dataTransfer.items;
     if (!items || !items.length) return;
     var out = [];
+    var budget = { total: 0 };
     var chain = Promise.resolve();
     Array.prototype.forEach.call(items, function (item) {
       var entry = item.webkitGetAsEntry && item.webkitGetAsEntry();
       if (!entry) return;
-      chain = chain.then(function () { return readEntry(entry, "", out, MAX_FILES); });
+      chain = chain.then(function () { return readEntry(entry, "", out, budget); });
     });
     chain.then(function () { runOn(out); });
   });

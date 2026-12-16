@@ -7,6 +7,7 @@ Live: <https://rapperism.github.io/ai-code-prelaunch-check/>
 ## How it works
 
 - **Nothing is uploaded.** No backend, no account, no analytics. Files are read with the File API, scanned in JS, and dropped when the tab closes.
+- **Big single-file builds are scanned, not skipped.** A file over 2 MB is read up to its first 2 MB and the result says so (a 1.6 MB self-contained HTML page is a normal AI build, not an edge case). A whole scan stops reading after 24 MB or 600 files.
 - **Heuristics, not an audit.** Each finding points at a `file:line` with the line itself, a one-line reason and a concrete fix. A green score is not a safety claim.
 - **Bilingual.** English by default, Korean toggle (bottom-right of the header).
 - **Report out.** Copy a summary, or download a self-contained HTML report.
