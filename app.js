@@ -65,7 +65,7 @@
       "cta.primary_url": "https://smlabai.gumroad.com/l/ai-code-audit-40?utm_source=prelaunch_check&utm_medium=result&utm_campaign=9ho",
       "cta.alt_label": "Korean readers: Kmong review report (KRW 49,000)",
       "cta.alt_url": "https://kmong.com/gig/895198?utm_source=prelaunch_check&utm_medium=result&utm_campaign=7ho",
-      "cta.entry_label": "Or self-check with the 40-point checklist (Korean PDF, KRW 7,000)",
+      "cta.entry_label": "Your scan flagged {n} items - the 40-point checklist lists them in fix order (Korean PDF, KRW 7,000)",
       "cta.entry_url": "https://kmong.com/gig/895220?utm_source=prelaunch_check&utm_medium=result&utm_campaign=8ho",
       "cta.note": "Neither is a security audit or a guarantee. The scan is free and stays free - the report is for the cases where you want the write-up and the fix examples.",
       "band.good": "Ready for a soft launch",
@@ -135,7 +135,7 @@
       "cta.primary_url": "https://kmong.com/gig/895198?utm_source=prelaunch_check&utm_medium=result&utm_campaign=7ho",
       "cta.alt_label": "English checklist PDF ($6.99)",
       "cta.alt_url": "https://smlabai.gumroad.com/l/ai-code-audit-40?utm_source=prelaunch_check&utm_medium=result&utm_campaign=9ho",
-      "cta.entry_label": "혼자 점검하려면 — 클로드 코드 검수 체크리스트 40 (7,000원)",
+      "cta.entry_label": "지금 결과에서 걸린 항목 {n}개 → 닫는 순서는 클로드 코드 검수 체크리스트 40에 있습니다 (7,000원)",
       "cta.entry_url": "https://kmong.com/gig/895220?utm_source=prelaunch_check&utm_medium=result&utm_campaign=8ho",
       "cta.note": "보안 감사나 보증이 아닙니다. 무료 검사는 계속 무료이고, 리포트는 정리된 문서와 수정 예제가 필요할 때만 쓰시면 됩니다.",
       "band.good": "조용히 공개해도 될 상태",
@@ -304,7 +304,7 @@
           '<a class="btn primary" href="' + esc(t("cta.primary_url")) + '" target="_blank" rel="noopener">' + esc(t("cta.primary_label")) + '</a>' +
           '<a class="btn" href="' + esc(t("cta.alt_url")) + '" target="_blank" rel="noopener">' + esc(t("cta.alt_label")) + '</a>' +
         '</p>' +
-        '<p class="cta-entry"><a href="' + esc(t("cta.entry_url")) + '" target="_blank" rel="noopener">' + esc(t("cta.entry_label")) + '</a></p>' +
+        '<p class="cta-entry"><a href="' + esc(t("cta.entry_url")) + '" target="_blank" rel="noopener">' + esc(t("cta.entry_label").replace("{n}", String(fs.length))) + '</a></p>' +
         '<p class="disclaimer">' + esc(t("cta.note")) + '</p>' +
         '</div>';
     } else {
