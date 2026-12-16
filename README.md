@@ -11,6 +11,9 @@ Live: <https://rapperism.github.io/ai-code-prelaunch-check/>
 - **Bilingual.** English by default, Korean toggle (bottom-right of the header).
 - **Report out.** Copy a summary, or download a self-contained HTML report.
 - **Try it without a project**: "Run it on a demo app" scans two fixture files with real mistakes planted in them.
+- **Nothing to opt out of, and nothing to wonder about.** The first screen says in one line that the code is read in the tab and never sent anywhere, and offers "open in a new tab" for visitors arriving through a post, chat app or hackathon card — those preview frames often block the folder picker. When the page detects it is running inside a frame, it shows that link as a banner before the drop zone.
+- **The free scan stays the free scan.** Results end with the score, the findings and the export buttons. The paid written report is a folded "Optional" row underneath, opened only on purpose.
+- **Tests**: `node test/scan.test.js` (engine, rule coverage, and English/Korean dictionary parity) and `test/run.html` in a browser.
 
 ## Rule set (v3)
 

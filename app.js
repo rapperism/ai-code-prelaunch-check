@@ -11,11 +11,16 @@
       "hero.eyebrow": "FREE · RUNS IN YOUR BROWSER · NO SIGN-UP",
       "hero.h1": "Your AI-written app runs.<br>Will it survive its first user?",
       "hero.lead": "Drop the folder you are about to launch. In about two minutes you get the findings that actually bite: leaked keys, string-built SQL, tax missing from the total, money lost on a retry, requests with no timeout. The scan runs on your machine — <b>your code is never uploaded</b>.",
+      "hero.local": "<b>Local only:</b> the code you drop or paste in is read inside this browser tab — it is never sent to a server, and there is no upload step.",
+      "hero.newtab": "Opening this from a post or chat app? Those previews can block the file picker — <a href=\"https://rapperism.github.io/ai-code-prelaunch-check/\" target=\"_blank\" rel=\"noopener\">open the tool in a new tab &#8599;</a>",
+      "embed.text": "You are viewing this inside another page. Browsers often block folder picks and drag-and-drop in a preview frame, so a scan may not start here. Open the tool in its own tab and it works as usual.",
+      "embed.btn": "Open in a new tab",
       "drop.title": "Drop your project folder here",
       "drop.sub": "or",
       "drop.dir": "Choose folder",
       "drop.files": "Choose files",
       "drop.note": "node_modules, .git, dist and minified files are skipped. Nothing leaves this page.",
+      "drop.real": "No repository to connect and nothing to install: pick any folder on your computer (or a few files) and they are read here in this tab.",
       "demo.btn": "No project handy? Run it on a demo app",
       "how.h1": "What it looks at",
       "cat.secrets": "Secrets",
@@ -60,6 +65,7 @@
       "fp.after": "After",
       "fp.nocode": "This one needs judgement, not a rewrite: read the finding, then apply the fix above in your own code.",
       "cta.title": "Fixing the flagged items by hand?",
+      "cta.summary": "Optional: want these findings written up?",
       "cta.body": "A written report reads the same rules against your code and returns a table: file:line, when it breaks, what it costs, priority P1-P3, and a fix example for each item. Delivered by SM Lab. The free scan tells you what it found; the report tells you why it breaks and in what order to fix it.",
       "cta.primary_label": "Get the written report - $6.99",
       "cta.primary_url": "https://smlabai.gumroad.com/l/ai-code-audit-40?utm_source=prelaunch_check&utm_medium=result&utm_campaign=9ho",
@@ -80,6 +86,10 @@
       "hero.eyebrow": "무료 · 브라우저에서 실행 · 가입 없음",
       "hero.h1": "AI가 짠 앱은 돌아갑니다.<br>첫 사용자를 견딜까요?",
       "hero.lead": "출시하려는 폴더를 그대로 떨궈 넣으세요. 2분쯤 뒤에 실제로 문제가 되는 것만 나옵니다: 새어 나간 키, 문자열로 조립한 SQL, 합계에서 빠진 세금, 재시도로 두 번 결제된 돈, 타임아웃 없는 요청. 분석은 사용자 컴퓨터 안에서만 돌아가고 <b>코드는 어디로도 전송되지 않습니다</b>.",
+      "hero.local": "<b>로컬 실행:</b> 떨궈 넣거나 붙여넣은 코드는 이 브라우저 탭 안에서만 읽습니다. 서버로 전송되지 않고, 업로드 단계도 없습니다.",
+      "hero.newtab": "게시물이나 채팅 앱 안에서 열었다면 그 미리보기 화면에서는 파일 선택이 막힐 수 있습니다 — <a href=\"https://rapperism.github.io/ai-code-prelaunch-check/\" target=\"_blank\" rel=\"noopener\">새 탭에서 열기 &#8599;</a>",
+      "embed.text": "지금 이 도구가 다른 페이지 안에 들어간 채로 열려 있습니다. 브라우저는 이런 미리보기 틀 안에서 폴더 선택과 끌어다 놓기를 막는 경우가 많아 검사가 시작되지 않을 수 있습니다. 새 탭에서 열면 평소처럼 동작합니다.",
+      "embed.btn": "새 탭에서 열기",
       "drop.title": "프로젝트 폴더를 여기에 떨궈 넣으세요",
       "drop.sub": "또는",
       "drop.dir": "폴더 선택",
@@ -130,6 +140,7 @@
       "fp.after": "고친 뒤",
       "fp.nocode": "이 항목은 기계적으로 바꿀 수 없습니다. 지적을 읽고 위에 적힌 방법대로 직접 고치세요.",
       "cta.title": "걸린 항목을 직접 고치기 어렵다면",
+      "cta.summary": "필요한 분만: 이 지적들을 문서로 정리해 드립니다",
       "cta.body": "같은 기준으로 코드를 다시 읽어 파일:줄 · 발생 조건 · 영향 · 우선순위(P1~P3) 표로 정리하고, 항목마다 수정 예제를 붙인 리포트를 드립니다. 크몽에서 SM Lab이 납품하며 STANDARD 49,000원 · 납기 1일 · 재검토 1회입니다. 무료 검사는 걸린 것만 짚고, 리포트는 왜 터지는지와 고치는 순서까지 다룹니다.",
       "cta.primary_label": "검수 리포트 보기 (49,000원)",
       "cta.primary_url": "https://kmong.com/gig/895198?utm_source=prelaunch_check&utm_medium=result&utm_campaign=7ho",
@@ -296,17 +307,6 @@
         '<p class="disclaimer">' + esc(t("res.disclaimer")) + '</p></div>';
       html += '<div class="card">' + group(t("res.p1"), p1) + group(t("res.p2"), p2) + group(t("res.p3"), p3) +
         '<p class="disclaimer">' + esc(t("res.partial")) + '</p></div>';
-      /* next-step CTA: only when the scan actually flagged something */
-      html += '<div class="card cta">' +
-        '<h2>' + esc(t("cta.title")) + '</h2>' +
-        '<p>' + esc(t("cta.body")) + '</p>' +
-        '<p class="cta-actions">' +
-          '<a class="btn primary" href="' + esc(t("cta.primary_url")) + '" target="_blank" rel="noopener">' + esc(t("cta.primary_label")) + '</a>' +
-          '<a class="btn" href="' + esc(t("cta.alt_url")) + '" target="_blank" rel="noopener">' + esc(t("cta.alt_label")) + '</a>' +
-        '</p>' +
-        '<p class="cta-entry"><a href="' + esc(t("cta.entry_url")) + '" target="_blank" rel="noopener">' + esc(t("cta.entry_label").replace("{n}", String(fs.length))) + '</a></p>' +
-        '<p class="disclaimer">' + esc(t("cta.note")) + '</p>' +
-        '</div>';
     } else {
       html += '<div class="card"><p>' + esc(t("res.none")) + '</p><p class="disclaimer">' + esc(t("res.disclaimer")) + '</p></div>';
     }
@@ -316,6 +316,23 @@
       '<button type="button" class="btn" id="btnCopy">' + esc(t("res.copy")) + '</button>' +
       '<button type="button" class="btn" id="btnReport">' + esc(t("res.download")) + '</button>' +
       '</div>';
+
+    /* Optional paid follow-up. Folded and placed after the free result and its actions so the
+       scan reads as a free audit, not a funnel: it is only opened by someone who asks for it. */
+    if (fs.length) {
+      html += '<details class="card upsell">' +
+        '<summary>' + esc(t("cta.summary")) + '</summary>' +
+        '<div class="upsell-body">' +
+          '<h2>' + esc(t("cta.title")) + '</h2>' +
+          '<p>' + esc(t("cta.body")) + '</p>' +
+          '<p class="cta-actions">' +
+            '<a class="btn" href="' + esc(t("cta.primary_url")) + '" target="_blank" rel="noopener">' + esc(t("cta.primary_label")) + '</a>' +
+            '<a class="btn" href="' + esc(t("cta.alt_url")) + '" target="_blank" rel="noopener">' + esc(t("cta.alt_label")) + '</a>' +
+          '</p>' +
+          '<p class="cta-entry"><a href="' + esc(t("cta.entry_url")) + '" target="_blank" rel="noopener">' + esc(t("cta.entry_label").replace("{n}", String(fs.length))) + '</a></p>' +
+          '<p class="disclaimer">' + esc(t("cta.note")) + '</p>' +
+        '</div></details>';
+    }
 
     resultsEl.innerHTML = html;
     resultsEl.hidden = false;
@@ -444,6 +461,18 @@
   document.querySelectorAll("[data-lang]").forEach(function (b) {
     b.addEventListener("click", function () { applyLang(b.getAttribute("data-lang")); });
   });
+
+  /* Framed previews (a hackathon card, a chat app): browsers often block folder picks and
+     drag-and-drop inside an iframe, so say it before the visitor wonders why nothing starts. */
+  var banner = document.getElementById("embedBanner");
+  if (banner) {
+    var framed = false;
+    try { framed = window.self !== window.top; } catch (e) { framed = true; }
+    if (framed) {
+      document.body.classList.add("embedded");
+      banner.hidden = false;
+    }
+  }
 
   applyLang(lang);
 })();

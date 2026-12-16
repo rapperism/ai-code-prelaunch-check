@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Pre-launch Check — audit AI-built code before you ship">
 <meta name="twitter:description" content="Secrets, SQL, money maths, retries, timeouts: the 8 things AI-built apps break on. Scanned locally in your browser, free.">
-<link rel="stylesheet" href="audit.css?v=12">
+<link rel="stylesheet" href="audit.css?v=13">
 </head>
 <body>
 <header class="top">
@@ -31,10 +31,20 @@
 </header>
 
 <main>
+  <div class="embed-banner" id="embedBanner" hidden>
+    <p data-i18n="embed.text"></p>
+    <a class="btn primary" id="embedOpen" href="https://rapperism.github.io/ai-code-prelaunch-check/" target="_blank" rel="noopener" data-i18n="embed.btn"></a>
+  </div>
+
   <section class="hero">
     <p class="eyebrow" data-i18n="hero.eyebrow">FREE · RUNS IN YOUR BROWSER · NO SIGN-UP</p>
     <h1 data-i18n="hero.h1">Your AI-written app runs.<br>Will it survive its first user?</h1>
     <p class="lead" data-i18n="hero.lead">Drop the folder you are about to launch. In about two minutes you get the findings that actually bite: leaked keys, string-built SQL, tax missing from the total, money lost on a retry, requests with no timeout. The scan runs on your machine &mdash; <b>your code is never uploaded</b>.</p>
+
+    <ul class="hero-notes">
+      <li class="hero-note local" data-i18n="hero.local"><b>Local only:</b> the code you drop or paste in is read inside this browser tab &mdash; it is never sent to a server, and there is no upload step.</li>
+      <li class="hero-note tab" data-i18n="hero.newtab">Opening this from a post or chat app? Those previews can block the file picker &mdash; <a href="https://rapperism.github.io/ai-code-prelaunch-check/" target="_blank" rel="noopener">open the tool in a new tab &#8599;</a></li>
+    </ul>
 
     <div class="drop" id="drop">
       <input type="file" id="pickerFiles" multiple hidden>
@@ -78,7 +88,7 @@
 <script src="rules.js?v=9"></script>
 <script src="demo.js?v=9"></script>
 <script src="fix-preview.js?v=3"></script>
-<script src="app.js?v=13"></script>
+<script src="app.js?v=14"></script>
 <!-- Built with Shelled AI (shelled://1aefba22): "Copy as Markdown" export for the scan results. -->
 <script>
 (function () {
